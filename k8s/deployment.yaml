@@ -18,3 +18,19 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4499
+        - name: tls-proxy
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: config
+              mountPath: /etc/nginx/conf.d
+            - name: certs
+              mountPath: /etc/nginx/tls
+      volumes:
+        - name: config
+          configMap:
+            name: wisecow-nginx
+        - name: certs
+          secret:
+            secretName: wisecow-tls

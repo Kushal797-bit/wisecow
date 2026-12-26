@@ -7,5 +7,9 @@ spec:
   selector:
     app: wisecow
   ports:
-    - port: 4499
+    - name: http
+      port: 4499
       targetPort: 4499
+    - name: https
+      port: 8443
+      targetPort: 8443
