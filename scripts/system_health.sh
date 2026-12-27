@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+
 
 CPU_LIMIT=${CPU_LIMIT:-80}
 MEM_LIMIT=${MEM_LIMIT:-80}
