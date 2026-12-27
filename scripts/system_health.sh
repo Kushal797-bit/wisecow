@@ -16,7 +16,7 @@ check() {  # name value limit unit
     fi
 }
 
-# Prints total and idle CPU time since boot
+
 cpu_times() { awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8+$9, $5+$6}' /proc/stat; }
 
 read -r total1 idle1 < <(cpu_times)
