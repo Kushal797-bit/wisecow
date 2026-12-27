@@ -1,6 +1,4 @@
-#!/usr/bin/env bash
-# Reports whether an application is UP or DOWN from its HTTP status code.
-# Usage: ./app_health.sh [URL]
+
 URL=${1:-http://localhost:4499}
 LOG_FILE=${LOG_FILE:-app_health.log}
 
