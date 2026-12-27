@@ -2,7 +2,7 @@
 URL=${1:-http://localhost:4499}
 LOG_FILE=${LOG_FILE:-app_health.log}
 
-# -k accepts the self-signed certificate, for localhost testing only
+
 opts=(-s -o /dev/null -w '%{http_code}' --max-time 5)
 [[ $URL =~ ^https://localhost([:/]|$) ]] && opts+=(-k)
 
