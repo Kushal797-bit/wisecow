@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks CPU, memory, disk and process count; logs an alert when a limit is exceeded.
+
 CPU_LIMIT=${CPU_LIMIT:-80}
 MEM_LIMIT=${MEM_LIMIT:-80}
 DISK_LIMIT=${DISK_LIMIT:-80}
@@ -8,7 +8,7 @@ LOG_FILE=${LOG_FILE:-system_health.log}
 
 log() { echo "$(date '+%F %T') $*" | tee -a "$LOG_FILE"; }
 
-check() {  # name value limit unit
+check() {  
     if (( $2 > $3 )); then
         log "ALERT: $1 is $2$4 (limit $3$4)"
     else
